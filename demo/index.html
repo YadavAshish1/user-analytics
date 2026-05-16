@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSpark — Demo Store | CausalFunnel Tracking Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2.5rem;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .logo { font-size: 1.25rem; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: #e2e8f0; }
+        .nav-cta {
+            background: linear-gradient(135deg, #3b82f6, #7c3aed);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+        .nav-cta:active { transform: scale(0.97); }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 6rem 2.5rem 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.25rem; }
+        .hero h1 span { background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #64748b; font-size: 1.1rem; max-width: 550px; margin: 0 auto 2.5rem; line-height: 1.7; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #7c3aed);
+            color: white; border: none; padding: 0.875rem 2rem;
+            border-radius: 12px; font-weight: 600; font-size: 1rem;
+            cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 0 24px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(59, 130, 246, 0.45); }
+        .btn-primary:active { transform: scale(0.97); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.875rem 2rem; border-radius: 12px;
+            font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+        /* ── PRODUCTS ── */
+        .section { max-width: 1100px; margin: 0 auto; padding: 3rem 2.5rem; }
+        .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; color: #f1f5f9; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+        .product-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+        .product-card:hover { border-color: rgba(96, 165, 250, 0.4); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+        .product-img {
+            width: 100%; height: 180px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3.5rem;
+        }
+        .product-body { padding: 1rem 1.25rem 1.25rem; }
+        .product-name { font-weight: 600; margin-bottom: 0.25rem; color: #f1f5f9; }
+        .product-desc { font-size: 0.8rem; color: #64748b; margin-bottom: 1rem; line-height: 1.5; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-weight: 700; font-size: 1.1rem; color: #60a5fa; }
+        .add-to-cart {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa; padding: 0.4rem 0.875rem;
+            border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .add-to-cart:hover { background: rgba(59, 130, 246, 0.25); }
+
+        /* ── BANNER ── */
+        .banner {
+            margin: 0 2.5rem 3rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(124, 58, 237, 0.15));
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; }
+        .banner p { color: #94a3b8; margin-bottom: 1.5rem; }
+
+        /* ── TRACKER NOTICE ── */
+        .tracker-notice {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+        .tracker-notice .live-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; }
+
+        /* Product color themes */
+        .bg-blue   { background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(29,78,216,0.15)); }
+        .bg-purple { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(91,33,182,0.15)); }
+        .bg-pink   { background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(190,24,93,0.15)); }
+        .bg-teal   { background: linear-gradient(135deg, rgba(20,184,166,0.15), rgba(13,148,136,0.15)); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <span class="logo">ShopSpark ✦</span>
+        <div class="nav-links">
+            <a href="#" id="nav-home">Home</a>
+            <a href="#" id="nav-products">Products</a>
+            <a href="#" id="nav-deals">Deals</a>
+            <a href="#" id="nav-about">About</a>
+        </div>
+        <button class="nav-cta" id="btn-signin">Sign In</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge"><div class="dot"></div> Analytics Tracking Demo Active</div>
+        <h1>Shop the Future,<br><span>Feel the Difference.</span></h1>
+        <p>Premium products curated for modern lifestyles. Every click you make here is tracked and displayed in the analytics dashboard.</p>
+        <div class="hero-btns">
+            <button class="btn-primary" id="hero-cta">Shop Now</button>
+            <button class="btn-secondary" id="hero-learn">View Dashboard →</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-title">🔥 Featured Products</p>
+        <div class="products-grid">
+            <div class="product-card" id="product-1">
+                <div class="product-img bg-blue">🎧</div>
+                <div class="product-body">
+                    <p class="product-name">Pro Studio Headphones</p>
+                    <p class="product-desc">Immersive 360° audio with active noise cancellation.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$249</span>
+                        <button class="add-to-cart" id="cart-1">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" id="product-2">
+                <div class="product-img bg-purple">⌨️</div>
+                <div class="product-body">
+                    <p class="product-name">Mechanical Keyboard</p>
+                    <p class="product-desc">Tactile precision with RGB backlight and aluminium frame.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$179</span>
+                        <button class="add-to-cart" id="cart-2">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" id="product-3">
+                <div class="product-img bg-pink">📱</div>
+                <div class="product-body">
+                    <p class="product-name">Wireless Charger Pad</p>
+                    <p class="product-desc">15W fast-charge for all Qi-enabled devices.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$59</span>
+                        <button class="add-to-cart" id="cart-3">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" id="product-4">
+                <div class="product-img bg-teal">🖥️</div>
+                <div class="product-body">
+                    <p class="product-name">4K OLED Monitor</p>
+                    <p class="product-desc">27" ultra-slim display with HDR and 144Hz refresh.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$699</span>
+                        <button class="add-to-cart" id="cart-4">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner">
+        <h2>🎉 Mega Sale — Up to 60% Off</h2>
+        <p>Limited time offer on selected items. Don't miss out!</p>
+        <button class="btn-primary" id="banner-cta">Claim Your Deal</button>
+    </section>
+
+    <!-- Tracker Notice -->
+    <div class="tracker-notice">
+        <div class="live-dot"></div>
+        CausalFunnel tracking active — check the dashboard!
+    </div>
+
+    <!-- CausalFunnel Tracking Script -->
+    <script src="../tracking/tracker.js"></script>
+</body>
+</html>
